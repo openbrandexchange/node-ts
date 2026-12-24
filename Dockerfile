@@ -2,14 +2,14 @@
 # your own server (docs/hosting-standalone.md) or Cloudflare Workers (docs/hosting-cloudflare.md).
 # Docker build of the Portal for Cloudflare (node-ts) on the Bun runtime.
 # docker build -t brand-portal . && docker run -p 8080:8080 -v portal-data:/data brand-portal
-FROM oven/bun:1.3-slim AS deps
+FROM oven/bun:1.5-slim AS deps
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production
 
 FROM litestream/litestream:0.3.13 AS litestream
 
-FROM oven/bun:1.3-slim
+FROM oven/bun:1.5-slim
 WORKDIR /app
 ENV NODE_ENV=production \
     PORT=8080 \
